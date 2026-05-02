@@ -1,0 +1,8 @@
+{{ $s := .status | upper }}
+<span class="badge
+  {{- if eq $s "FINAL" }} badge-final
+  {{- else if eq $s "PROPOSED" }} badge-proposed
+  {{- else if eq $s "DRAFT" }} badge-draft
+  {{- else if eq $s "EXPERIMENTAL" }} badge-experimental
+  {{- else if or (eq $s "OBSOLETE") (eq $s "SUPERSEDED") }} badge-obsolete
+  {{- end }}">{{ $s }}</span>

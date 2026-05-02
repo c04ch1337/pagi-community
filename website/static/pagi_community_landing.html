@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGI — Bare-Metal Infrastructure Standard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0e27;
+            --bg-card: #111829;
+            --text-primary: #e8eaed;
+            --text-secondary: #9ca3af;
+            --accent: #38bdf8;
+            --accent-subtle: #0ea5e9;
+            --border: #1f2937;
+            --green: #10b981;
+            --amber: #f59e0b;
+            --slate: #64748b;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: '◻';
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--border);
+            border-radius: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-subtle);
+            border-color: var(--accent-subtle);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            border: 1px solid var(--border);
+            padding: 2rem;
+            background: var(--bg-card);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transition: left 0.3s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .specs-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+
+        .specs-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .spec-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            transition: all 0.2s;
+        }
+
+        .spec-item:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.02);
+        }
+
+        .spec-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .spec-status {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 2px;
+            font-weight: 600;
+        }
+
+        .status-draft {
+            background: rgba(155, 89, 182, 0.2);
+            color: #d4a5ff;
+        }
+
+        .status-proposed {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--amber);
+        }
+
+        .status-final {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--green);
+        }
+
+        .community {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .community h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .community-item {
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .community-item h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .community-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 6rem;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        h1, .tagline, .hero-desc {
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .cta-group {
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+
+        .feature-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.15s; }
+        .feature-card:nth-child(5) { animation-delay: 0.25s; }
+        .feature-card:nth-child(6) { animation-delay: 0.35s; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .tagline { font-size: 1rem; }
+            nav ul { gap: 1rem; font-size: 0.85rem; }
+            .hero { padding: 3rem 1rem; }
+            .cta-group { flex-direction: column; gap: 0.5rem; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">PAGI</a>
+            <ul>
+                <li><a href="#specs">Specifications</a></li>
+                <li><a href="#submit">Submit</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="/about/">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>PAGI<br>Bare-Metal Infrastructure Standard</h1>
+        <p class="tagline">Community-driven specification for sovereign, decentralized infrastructure</p>
+        <p class="hero-desc">
+            PAGI is a Rust-based bare-metal runtime enabling decentralized MESH and COMPUTE infrastructure.
+            Open standards adopted by choice, not coercion. Any DePIN, sovereign infrastructure, or
+            decentralized network can build on PAGI.
+        </p>
+
+        <div class="cta-group">
+            <a href="#specs" class="btn btn-primary">Read Specifications</a>
+            <a href="/submit/" class="btn btn-secondary">Submit Proposal</a>
+            <a href="/community/" class="btn btn-secondary">Join Community</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">◼</div>
+            <h3>Open by Design</h3>
+            <p>All specifications, discussions, and implementations are public. No hidden processes.
+            Transparency is the foundation of trust.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚙</div>
+            <h3>Immutable Specs</h3>
+            <p>Published specifications never change. Updates require new versions. Corrections are
+            tracked separately as errata—just like RFCs.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Vendor Neutral</h3>
+            <p>No corporate veto power. Consensus-driven decisions. Funded transparently. Maintained
+            by the community, for the community.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔧</div>
+            <h3>Production Ready</h3>
+            <p>Reference implementations prove the spec works. Test suites validate compatibility.
+            Real projects use PAGI in production.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>RFC-Style Process</h3>
+            <p>Draft → Proposed → Final. Clear advancement criteria. Community reviews. Documented
+            decision-making that respects prior art.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Driven by Adoption</h3>
+            <p>PAGI succeeds because implementations prove it works—not because there's a committee
+            saying so. The spec is the brand.</p>
+        </div>
+    </section>
+
+    <section class="specs-section" id="specs">
+        <h2>Active Specifications</h2>
+        <div class="spec-list">
+            <div class="spec-item">
+                <div>
+                    <span class="spec-name">PAG-001: Core Runtime Specification</span>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">
+                        Rust bare-metal runtime, initialization, module loading
+                    </p>
+                </div>
+                <span class="spec-status status-final">Final</span>
+            </div>
+            <div class="spec-item">
+                <div>
+                    <span class="spec-name">PAG-002: MESH Protocol Definition</span>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">
+                        Networking, topology discovery, peer communication
+                    </p>
+                </div>
+                <span class="spec-status status-proposed">Proposed</span>
+            </div>
+            <div class="spec-item">
+                <div>
+                    <span class="spec-name">PAG-003: COMPUTE Orchestration Model</span>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">
+                        Task scheduling, resource verification, allocation
+                    </p>
+                </div>
+                <span class="spec-status status-draft">Draft</span>
+            </div>
+            <div class="spec-item">
+                <div>
+                    <span class="spec-name">PAG-004: Proof-of-Physical-Work</span>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">
+                        Hardware attestation, cryptographic verification, incentive proofs
+                    </p>
+                </div>
+                <span class="spec-status status-draft">Draft</span>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; color: var(--text-secondary); text-align: center;">
+            <a href="/specs/" style="color: var(--accent); text-decoration: none;">View all specifications →</a>
+        </p>
+    </section>
+
+    <section class="community" id="community">
+        <h2>Community</h2>
+        <div class="community-grid">
+            <div class="community-item">
+                <h3>Mailing Lists</h3>
+                <p>Join discussions on proposals, specifications, and implementation challenges.</p>
+            </div>
+            <div class="community-item">
+                <h3>GitHub</h3>
+                <p>Submit drafts, propose changes, review specs. Everything is version controlled.</p>
+            </div>
+            <div class="community-item">
+                <h3>Monthly Calls</h3>
+                <p>Spec review meetings, recorded and transcribed. Async-first, synchronous optional.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="max-width: 1200px; margin: 4rem auto; padding: 0 2rem;" id="submit">
+        <h2 style="font-size: 2rem; margin-bottom: 2rem;">How to Submit a Proposal</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            Anyone can propose a new specification. The process is:
+        </p>
+        <ol style="color: var(--text-secondary); line-height: 2; margin-left: 2rem;">
+            <li><strong>Discuss:</strong> Post your idea to pagi-proposals@pagi.community (2+ weeks feedback)</li>
+            <li><strong>Draft:</strong> Create a formal Internet-Draft style document</li>
+            <li><strong>Submit:</strong> Open a PR to the community repository</li>
+            <li><strong>Review:</strong> Community feedback for 4+ weeks (DRAFT phase)</li>
+            <li><strong>Propose:</strong> Request advancement to PROPOSED status</li>
+            <li><strong>Consensus:</strong> 30-day review, maintainer vote</li>
+            <li><strong>Final:</strong> Assign PAG number, publish immutably</li>
+        </ol>
+        <p style="margin-top: 2rem;">
+            <a href="/submit/" class="btn btn-primary">Read Full Submission Guide</a>
+        </p>
+    </section>
+
+    <footer>
+        <p>PAGI © 2026. <a href="/specs/">Specifications</a> •
+        <a href="/about/">Governance</a> •
+        <a href="/legal/">License (CC-BY 4.0)</a> •
+        <a href="https://github.com/c04ch1337/pagi-community/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></p>
+        <p style="margin-top: 1rem;">
+            <strong>The spec is the brand. The community is the adoption vector.</strong>
+        </p>
+    </footer>
+</body>
+</html>

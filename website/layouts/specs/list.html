@@ -1,0 +1,67 @@
+{{ define "main" }}
+<div class="wrap specs-page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+  </header>
+
+  <section class="spec-states prose">
+    <h2>Specification states</h2>
+    <pre class="spec-diagram"><code>DRAFT → PROPOSED → FINAL
+              ↘ EXPERIMENTAL (may not advance)
+FINAL → OBSOLETE/SUPERSEDED (successor PAG)</code></pre>
+    <p><strong>DRAFT:</strong> author submits; community feedback; expires after 6 months without activity.</p>
+    <p><strong>PROPOSED:</strong> minimum 30-day review; blocking concerns resolved; maintainer vote.</p>
+    <p><strong>FINAL:</strong> immutable text; permanent PAG number; production use; changes via new PAG or errata.</p>
+    <p><strong>EXPERIMENTAL:</strong> novel approaches; not for production by default.</p>
+    <p><strong>OBSOLETE / SUPERSEDED:</strong> replaced by a newer PAG; archive retained.</p>
+  </section>
+
+  <section>
+    <h2>Categories</h2>
+    <dl class="category-grid">
+      {{ range $k, $v := site.Data.specs.categories }}
+      <div><dt>{{ $k }}</dt><dd>{{ $v }}</dd></div>
+      {{ end }}
+    </dl>
+  </section>
+
+  <section>
+    <h2>Active specifications</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Version</th>
+          <th>Published</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range site.Data.specs.specs }}
+        <tr>
+          <td><strong>{{ .id }}</strong></td>
+          <td>
+            {{ if .href }}
+              <a href="{{ .href | relURL }}">{{ .title }}</a>
+            {{ else if .slug }}
+              <a href="{{ printf "/specs/published/%s/" .slug | relURL }}">{{ .title }}</a>
+            {{ else }}
+              {{ .title }} <span class="muted">(forthcoming)</span>
+            {{ end }}
+          </td>
+          <td>{{ partial "status-badge.html" (dict "status" .status) }}</td>
+          <td>{{ .version }}</td>
+          <td>{{ if .date_published }}{{ .date_published }}{{ else }}—{{ end }}</td>
+          <td>{{ .category }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </section>
+
+  {{ .Content }}
+</div>
+{{ end }}

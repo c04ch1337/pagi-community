@@ -1,0 +1,15 @@
+{
+  "name": "pagi-community-site",
+  "private": true,
+  "scripts": {
+    "hugo": "hugo -s .",
+    "sync-specs": "mkdir -p content/specs/published && sh -c 'cp -f ../specs/final/*.md content/specs/published/ 2>/dev/null || true'",
+    "prebuild": "npm run sync-specs",
+    "preserve": "npm run sync-specs",
+    "build": "hugo -s . --minify",
+    "serve": "hugo -s . server"
+  },
+  "devDependencies": {
+    "hugo-bin": "^0.149.2"
+  }
+}

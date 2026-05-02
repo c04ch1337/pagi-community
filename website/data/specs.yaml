@@ -1,0 +1,56 @@
+# Registry used by /specs index (status badges, links). Source files live under /specs/final.
+specs:
+  - id: PAG-001
+    title: Core Runtime Specification
+    status: FINAL
+    version: "1.0"
+    date_published: "2026-05-01"
+    category: CORE
+    slug: pagi-001-runtime-spec
+    href: /specs/PAG-001/
+    related: []
+    authors:
+      - name: PAGI Editors
+        github: c04ch1337
+  - id: PAG-002
+    title: MESH Protocol Definition
+    status: PROPOSED
+    version: "0.2"
+    date_published: ""
+    category: MESH
+    slug: ""
+    related: ["PAG-001"]
+    authors:
+      - name: TBD
+        github: ""
+  - id: PAG-003
+    title: COMPUTE Orchestration Model
+    status: DRAFT
+    version: "0.1"
+    date_published: ""
+    category: COMPUTE
+    slug: ""
+    related: ["PAG-001"]
+    authors:
+      - name: TBD
+        github: ""
+  - id: PAG-004
+    title: Proof-of-Physical-Work Verification
+    status: EXPERIMENTAL
+    version: "0.1"
+    date_published: ""
+    category: SECURITY
+    slug: ""
+    related: ["PAG-001"]
+    authors:
+      - name: TBD
+        github: ""
+
+categories:
+  CORE: "Runtime, core protocols, fundamental primitives"
+  MESH: "Networking, topology, discovery, routing"
+  COMPUTE: "Task scheduling, resource verification, orchestration"
+  SECURITY: "Attestation, cryptographic verification, hardware proofs"
+  TOKENOMICS: "Reward models, incentive structures (framework, not dogmatic)"
+  GOVERNANCE: "Community processes; how proposals advance"
+  INFORMATIONAL: "Tutorials, guides, historical docs (not normative)"

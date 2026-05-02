@@ -1,0 +1,17 @@
+baseURL = "https://pagi.community/"
+languageCode = "en-us"
+title = "PAGI Community"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+description = "Open standards for sovereign, decentralized infrastructure"
+github_repo = "https://github.com/c04ch1337/pagi-community"
+github_specs_tree = "https://github.com/c04ch1337/pagi-community/tree/main/specs"
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.tableOfContents]
+endLevel = 3
+ordered = false
+startLevel = 2

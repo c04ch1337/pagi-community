@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $slug := .File.ContentBaseName }}
+{{ $gh := printf "%s/blob/main/specs/final/%s.md" site.Params.github_repo $slug }}
+<article class="spec-doc prose">
+  <header class="spec-head">
+    <p class="spec-id">{{ .Params.pag | default .Title }}</p>
+    <h1>{{ .Params.title | default .Title }}</h1>
+    <div class="spec-meta">
+      {{ partial "status-badge.html" (dict "status" .Params.status) }}
+      <span class="meta-item">Version {{ .Params.version }}</span>
+      {{ if .Params.date_published }}<span class="meta-item">Published {{ .Params.date_published }}</span>{{ end }}
+      <span class="meta-item">Category {{ .Params.category }}</span>
+    </div>
+    {{ with .Params.authors }}
+    <p class="authors">Authors:
+      {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ $a.name }}{{ with $a.github }} (<a href="https://github.com/{{ . }}">@{{ . }}</a>){{ end }}{{ end }}
+    </p>
+    {{ end }}
+  </header>
+
+  <aside class="downloads" aria-label="Download formats">
+    <h2>Download / source</h2>
+    <ul>
+      <li><a href="{{ .RelPermalink }}">HTML (this page)</a></li>
+      <li><a href="{{ $gh }}">Markdown (source on GitHub)</a></li>
+      <li><span class="muted">PDF — use Print → Save as PDF from the browser for now</span></li>
+      <li><span class="muted">XML — planned for tooling</span></li>
+    </ul>
+  </aside>
+
+  {{ .Content }}
+</article>
+{{ end }}
